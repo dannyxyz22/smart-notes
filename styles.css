@@ -633,6 +633,252 @@
   height: 14px;
 }
 
+/* Painel de ritmo de conclusão de tarefas. */
+.smart-notes-task-chart-panel {
+  margin-bottom: 12px;
+}
+
+.smart-notes-task-chart-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+  margin: 2px 0 4px;
+}
+
+.smart-notes-task-chart-hero {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 210px;
+  padding: 8px 14px;
+  border: 1px solid color-mix(in srgb, var(--smart-notes-warm-3) 46%, var(--background-modifier-border));
+  border-radius: 10px;
+  background: linear-gradient(
+    140deg,
+    color-mix(in srgb, var(--smart-notes-warm-3) 13%, var(--background-primary)),
+    color-mix(in srgb, var(--interactive-accent) 9%, var(--background-primary))
+  );
+}
+
+.smart-notes-task-chart-hero-value {
+  font-size: 2.1rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-normal);
+}
+
+.smart-notes-task-chart-hero-label {
+  display: flex;
+  flex-direction: column;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.smart-notes-task-chart-hero-period {
+  color: var(--text-faint);
+  font-size: 0.7rem;
+}
+
+.smart-notes-task-chart-metrics {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+
+.smart-notes-task-chart-metric {
+  flex: 1 1 110px;
+  min-width: 110px;
+  padding: 7px 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--background-primary) 68%, transparent);
+}
+
+.smart-notes-task-chart-metric dt {
+  margin-bottom: 2px;
+  color: var(--text-muted);
+  font-size: 0.67rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.smart-notes-task-chart-metric dd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.smart-notes-task-chart-metric dd strong {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.smart-notes-task-chart-metric-unit {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.smart-notes-task-chart-metric-detail {
+  flex-basis: 100%;
+  color: var(--text-faint);
+  font-size: 0.66rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.smart-notes-task-chart-metric-empty {
+  color: var(--text-faint);
+}
+
+.smart-notes-task-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 18px 4px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--background-modifier-border) 72%, transparent);
+}
+
+.smart-notes-task-chart-month {
+  gap: 2px;
+  padding-top: 8px;
+}
+
+.smart-notes-task-chart-bucket {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.smart-notes-task-chart-track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  height: 104px;
+}
+
+.smart-notes-task-chart-bar {
+  display: block;
+  width: 100%;
+  max-width: 34px;
+  min-height: 3px;
+  border-radius: 5px 5px 2px 2px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--smart-notes-warm-3) 78%, var(--interactive-accent)),
+    var(--interactive-accent)
+  );
+  box-shadow: 0 2px 7px color-mix(in srgb, var(--interactive-accent) 22%, transparent);
+  transition: height 180ms ease, filter 120ms ease;
+}
+
+.smart-notes-task-chart-month .smart-notes-task-chart-bar {
+  max-width: 22px;
+}
+
+.smart-notes-task-chart-week .smart-notes-task-chart-bar {
+  max-width: 54px;
+}
+
+.smart-notes-task-chart-year .smart-notes-task-chart-bar {
+  max-width: 40px;
+}
+
+.smart-notes-task-chart-bucket:hover .smart-notes-task-chart-bar:not(.is-empty) {
+  filter: brightness(1.12);
+}
+
+.smart-notes-task-chart-bar.is-empty {
+  background: color-mix(in srgb, var(--background-modifier-border) 70%, transparent);
+  box-shadow: none;
+}
+
+.smart-notes-task-chart-bar.is-best {
+  background: linear-gradient(
+    180deg,
+    var(--smart-notes-warm-1),
+    color-mix(in srgb, var(--smart-notes-warm-2) 62%, var(--interactive-accent))
+  );
+}
+
+.smart-notes-task-chart-count {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-muted);
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.smart-notes-task-chart-label {
+  color: var(--text-faint);
+  font-size: 0.64rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.smart-notes-task-chart-label.is-current {
+  color: var(--text-accent);
+  font-weight: 700;
+}
+
+.smart-notes-task-chart-caption {
+  margin: 7px 0 0;
+  font-size: 0.7rem;
+}
+
+.smart-notes-task-chart-caption code {
+  font-size: 0.68rem;
+}
+
+@media (max-width: 720px) {
+  .smart-notes-task-chart-summary {
+    gap: 8px;
+  }
+
+  .smart-notes-task-chart-hero {
+    flex-basis: 100%;
+  }
+
+  .smart-notes-task-chart-metric {
+    min-width: 88px;
+    padding: 6px 8px;
+  }
+
+  .smart-notes-task-chart-week,
+  .smart-notes-task-chart-year {
+    gap: 4px;
+  }
+
+  .smart-notes-task-chart-month {
+    gap: 1px;
+  }
+
+  .smart-notes-task-chart-track {
+    height: 86px;
+  }
+
+  .smart-notes-task-chart-label {
+    font-size: 0.58rem;
+  }
+}
+
 .smart-notes-home-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -652,13 +898,15 @@
 }
 
 .smart-notes-home-grid .smart-notes-panel,
-.smart-notes-habits-panel {
+.smart-notes-habits-panel,
+.smart-notes-task-chart-panel {
   position: relative;
   overflow: hidden;
 }
 
 .smart-notes-home-grid .smart-notes-panel::before,
-.smart-notes-habits-panel::before {
+.smart-notes-habits-panel::before,
+.smart-notes-task-chart-panel::before {
   content: "";
   position: absolute;
   left: 10px;
@@ -675,6 +923,14 @@
     90deg,
     color-mix(in srgb, var(--smart-notes-warm-1) 72%, transparent),
     color-mix(in srgb, var(--smart-notes-warm-3) 72%, transparent)
+  );
+}
+
+.smart-notes-task-chart-panel::before {
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--smart-notes-warm-3) 78%, transparent),
+    color-mix(in srgb, var(--interactive-accent) 72%, transparent)
   );
 }
 

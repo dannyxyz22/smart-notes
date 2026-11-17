@@ -3,13 +3,20 @@ import { App, Notice, TFile, WorkspaceLeaf, setIcon } from "obsidian";
 import { DashboardTask, useDashboard } from "../data/useDashboard";
 import { useHabitsTracker } from "../data/useHabitsTracker";
 import { getSaintOfDay } from "../data/saints";
-import { HabitsWindowPreset, SmartNotesSettings } from "../settings";
+import {
+  HabitsWindowPreset,
+  SmartNotesSettings,
+  TaskChartPreset,
+} from "../settings";
+import { TaskCompletionPanel } from "./TaskCompletionPanel";
+import { TitleIcon } from "./TitleIcon";
 
 interface HomeViewProps {
   app: App;
   settings: SmartNotesSettings;
   leaf: WorkspaceLeaf;
   onHabitsWindowPresetChange: (preset: HabitsWindowPreset) => Promise<void>;
+  onTaskChartPresetChange: (preset: TaskChartPreset) => Promise<void>;
 }
 
 interface HabitDayProgress {
@@ -186,22 +193,12 @@ function StatusIcon({ status }: { status: boolean | null }) {
   return <span ref={ref} className="smart-notes-status-icon" />;
 }
 
-function TitleIcon({ icon }: { icon: string }) {
-  const ref = React.useRef<HTMLSpanElement | null>(null);
-
-  React.useEffect(() => {
-    if (!ref.current) return;
-    setIcon(ref.current, icon);
-  }, [icon]);
-
-  return <span ref={ref} className="smart-notes-title-icon" aria-hidden="true" />;
-}
-
 export function HomeView({
   app,
   settings: _settings,
   leaf,
   onHabitsWindowPresetChange,
+  onTaskChartPresetChange,
 }: HomeViewProps) {
   const [creatingTask, setCreatingTask] = React.useState(false);
   const [creatingPerson, setCreatingPerson] = React.useState(false);
@@ -994,6 +991,12 @@ export function HomeView({
           </>
         )}
       </div>
+
+      <TaskCompletionPanel
+        tasks={data.completedTasks}
+        preset={_settings.taskChartPreset}
+        onPresetChange={onTaskChartPresetChange}
+      />
 
       <div className="smart-notes-home-grid">
         <div className="smart-notes-panel">

@@ -26,6 +26,7 @@ export interface DashboardData {
   inboxNotes: TFile[];
   recentNotes: TFile[];
   openTasks: DashboardTask[];
+  completedTasks: DashboardTask[];
   completedToday: DashboardTask[];
   todayTasks: DashboardTask[];
   upcomingTasks: DashboardTask[];
@@ -188,8 +189,9 @@ function computeDashboard(app: App): DashboardData {
   }
 
   const openTasks = tasks.filter((task) => !task.done);
-  const completedToday = tasks.filter(
-    (task) => task.done && task.dueDate && isSameDay(task.dueDate, now)
+  const completedTasks = tasks.filter((task) => task.done && task.dueDate);
+  const completedToday = completedTasks.filter((task) =>
+    task.dueDate ? isSameDay(task.dueDate, now) : false
   );
 
   const todayTasks = [...tasks]
@@ -222,6 +224,7 @@ function computeDashboard(app: App): DashboardData {
     inboxNotes,
     recentNotes,
     openTasks,
+    completedTasks,
     completedToday,
     todayTasks,
     upcomingTasks,

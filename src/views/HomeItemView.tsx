@@ -2,7 +2,11 @@ import { ItemView, WorkspaceLeaf } from "obsidian";
 import * as React from "react";
 import { Root, createRoot } from "react-dom/client";
 import { HomeView } from "./HomeView";
-import { HabitsWindowPreset, SmartNotesSettings } from "../settings";
+import {
+  HabitsWindowPreset,
+  SmartNotesSettings,
+  TaskChartPreset,
+} from "../settings";
 
 export const VIEW_TYPE_HOME = "smart-notes-home-view";
 
@@ -10,11 +14,13 @@ export class HomeItemView extends ItemView {
   private root: Root | null = null;
   private readonly getSettings: () => SmartNotesSettings;
   private readonly onHabitsWindowPresetChange: (preset: HabitsWindowPreset) => Promise<void>;
+  private readonly onTaskChartPresetChange: (preset: TaskChartPreset) => Promise<void>;
 
   constructor(
     leaf: WorkspaceLeaf,
     getSettings: () => SmartNotesSettings,
-    onHabitsWindowPresetChange: (preset: HabitsWindowPreset) => Promise<void>
+    onHabitsWindowPresetChange: (preset: HabitsWindowPreset) => Promise<void>,
+    onTaskChartPresetChange: (preset: TaskChartPreset) => Promise<void>
   ) {
     super(leaf);
     // A Home ocupa uma aba do editor e deve poder ser substituida por uma nota.
@@ -23,6 +29,7 @@ export class HomeItemView extends ItemView {
     this.navigation = true;
     this.getSettings = getSettings;
     this.onHabitsWindowPresetChange = onHabitsWindowPresetChange;
+    this.onTaskChartPresetChange = onTaskChartPresetChange;
   }
 
   getViewType(): string {
@@ -59,6 +66,7 @@ export class HomeItemView extends ItemView {
         settings={this.getSettings()}
         leaf={this.leaf}
         onHabitsWindowPresetChange={this.onHabitsWindowPresetChange}
+        onTaskChartPresetChange={this.onTaskChartPresetChange}
       />
     );
   }

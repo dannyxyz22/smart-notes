@@ -39,7 +39,9 @@ smart-notes/
         ├── AgendaView.tsx    # Lista de compromissos estilo Google Calendar
         ├── BooksItemView.tsx # ItemView bridge → BooksView
         ├── BooksView.tsx     # Galeria com busca e ordenação
-        └── BookCard.tsx      # Card individual de livro
+        ├── BookCard.tsx      # Card individual de livro
+        ├── TaskCompletionPanel.tsx # Gráfico de ritmo de conclusão
+        └── TitleIcon.tsx     # Ícone de título reutilizável
 ```
 
 ---
@@ -65,6 +67,8 @@ Seções exibidas:
 - Arquivos dentro da pasta `templates/` são ignorados em todo o dashboard.
 - **Próximos compromissos** — tarefas com `Do date` no futuro, lidas do vault.
 - **Finalizadas hoje** — tarefas com `Done: true` e `Do date` igual à data de hoje.
+- **Tarefas finalizadas** — gráfico de conclusões por dia ou mês, com total,
+  média, melhor dia/mês e dias seguidos.
 - **Inbox e triagem rápida** — notas da pasta `inbox/`, ordenadas por data de modificação.
 - **Pessoas e hábitos** — atalhos para `processed/Pessoas.base`, `processed/Journal.base` e `processed/CalendarView`.
 - **Livros** — atalhos para `processed/Wishlist...` e `processed/Biblioteca.base`.
@@ -139,6 +143,35 @@ tarefas. Arquivos da pasta `templates/` são ignorados.
 O botão **Nova** no card “Tarefas abertas” usa o Templater e o arquivo
 `templates/Tarefa.md`. A nota é criada no local padrão configurado no Obsidian,
 aberta no editor e deixada pronta para ser renomeada.
+
+### Tarefas finalizadas
+
+O painel **Tarefas finalizadas** mostra quantas tarefas foram concluídas
+recentemente. Como a `Do date` também representa o dia em que a tarefa foi
+concluída, o plugin considera **tarefas com `Done: true` e uma `Do date`
+válida**, agrupadas pelo dia dessa data.
+
+O seletor do painel alterna entre:
+
+- **Última semana** — 7 barras diárias.
+- **Último mês** — 30 barras diárias.
+- **Último ano** — 12 barras mensais.
+
+Além do gráfico, o painel resume o período:
+
+- **Total** de tarefas concluídas.
+- **Média** por dia (ou por mês, no último ano).
+- **Melhor dia** (ou melhor mês) do período.
+- **Dias seguidos** — sequência de dias consecutivos com pelo menos uma tarefa
+  concluída, contando a partir de hoje ou de ontem.
+
+Passar o mouse sobre uma barra mostra a data e os títulos das tarefas. O
+período padrão pode ser alterado na Home ou em **Configurações → Smart Notes →
+Janela do gráfico de tarefas finalizadas**; a escolha fica salva nas
+configurações do plugin.
+
+Tarefas com `Do date` no futuro não entram no gráfico, mesmo que estejam
+marcadas como concluídas.
 
 ---
 
@@ -320,7 +353,10 @@ O **Home dashboard** abre como aba no editor principal. A **Agenda** abre como p
 2. Copie `manifest.json`, `styles.css` e `main.js` para essa pasta.
 3. No Obsidian: **Configurações → Plugins da comunidade** → desativar "Modo seguro" (se necessário) → recarregar → ativar **Smart Notes**.
 
-O script `npm run build` faz o build e copia os arquivos automaticamente para o caminho configurado em `scripts/copy.js`.
+O script `npm run build` faz o build e copia os arquivos automaticamente para
+todas as pastas `.obsidian*` do vault configurado em `scripts/copy.js` —
+incluindo configurações específicas de cada dispositivo, como
+`.obsidian-desktop-avell` e `.obsidian-desktop-samsung`.
 
 ---
 

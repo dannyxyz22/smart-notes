@@ -21,6 +21,7 @@ import {
   DEFAULT_SETTINGS,
   HabitsWindowPreset,
   SmartNotesSettings,
+  TaskChartPreset,
 } from "./settings";
 import { ReminderManager } from "./reminder/ReminderManager";
 
@@ -42,6 +43,10 @@ export default class SmartNotesBooksPlugin extends Plugin {
           () => this.settings,
           async (preset) => {
             this.settings.habitsWindowPreset = this.normalizeHabitsWindowPreset(preset);
+            await this.saveSettings();
+          },
+          async (preset) => {
+            this.settings.taskChartPreset = this.normalizeTaskChartPreset(preset);
             await this.saveSettings();
           }
         )
@@ -193,6 +198,7 @@ export default class SmartNotesBooksPlugin extends Plugin {
     const agendaDaysAhead = this.normalizeDays(data?.agendaDaysAhead);
     const icsCalendars = this.normalizeCalendars(data?.icsCalendars);
     const habitsWindowPreset = this.normalizeHabitsWindowPreset(data?.habitsWindowPreset);
+    const taskChartPreset = this.normalizeTaskChartPreset(data?.taskChartPreset);
     const morningPrayerNotePath =
       typeof data?.morningPrayerNotePath === "string"
         ? data.morningPrayerNotePath
@@ -214,6 +220,7 @@ export default class SmartNotesBooksPlugin extends Plugin {
       agendaDaysAhead,
       icsCalendars,
       habitsWindowPreset,
+      taskChartPreset,
       morningPrayerNotePath,
       googleCalendarWebhookUrl,
       googleCalendarApiKey,
@@ -231,6 +238,13 @@ export default class SmartNotesBooksPlugin extends Plugin {
       return value;
     }
     return DEFAULT_SETTINGS.habitsWindowPreset;
+  }
+
+  normalizeTaskChartPreset(value: unknown): TaskChartPreset {
+    if (value === "week" || value === "month" || value === "year") {
+      return value;
+    }
+    return DEFAULT_SETTINGS.taskChartPreset;
   }
 
   private normalizeDays(value: unknown): number {
@@ -345,6 +359,25 @@ class SmartNotesSettingTab extends PluginSettingTab {
         dropdown.onChange(async (value) => {
           this.plugin.settings.habitsWindowPreset =
             this.plugin.normalizeHabitsWindowPreset(value);
+          await this.plugin.saveSettings();
+        });
+      });
+
+    new Setting(containerEl)
+      .setName("Janela do gráfico de tarefas finalizadas")
+      .setDesc(
+        "Período padrão do gráfico de tarefas finalizadas na Home (semana, mês ou ano)."
+      )
+      .addDropdown((dropdown) => {
+        dropdown
+          .addOption("week", "Última semana")
+          .addOption("month", "Último mês")
+          .addOption("year", "Último ano");
+
+        dropdown.setValue(this.plugin.settings.taskChartPreset);
+        dropdown.onChange(async (value) => {
+          this.plugin.settings.taskChartPreset =
+            this.plugin.normalizeTaskChartPreset(value);
           await this.plugin.saveSettings();
         });
       });
@@ -512,7 +545,7 @@ class SmartNotesSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Restaurar padrao")
-      .setDesc("Restaura os calendarios iniciais, 21 dias de janela e configurações do Google Calendar.")
+      .setDesc("Restaura os calendarios iniciais, 21 dias de janela, o gráfico de tarefas e as configurações do Google Calendar.")
       .addButton((button) => {
         button.setWarning();
         button.setButtonText("Restaurar");
@@ -521,6 +554,7 @@ class SmartNotesSettingTab extends PluginSettingTab {
             agendaDaysAhead: DEFAULT_SETTINGS.agendaDaysAhead,
             icsCalendars: DEFAULT_ICS_CALENDARS.map((entry) => ({ ...entry })),
             habitsWindowPreset: DEFAULT_SETTINGS.habitsWindowPreset,
+            taskChartPreset: DEFAULT_SETTINGS.taskChartPreset,
             morningPrayerNotePath: DEFAULT_SETTINGS.morningPrayerNotePath,
             googleCalendarWebhookUrl:
               DEFAULT_SETTINGS.googleCalendarWebhookUrl,
