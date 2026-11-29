@@ -8,6 +8,8 @@ export interface SmartNotesSettings {
   icsCalendars: IcsCalendarSource[];
   habitsWindowPreset: HabitsWindowPreset;
   taskChartPreset: TaskChartPreset;
+  /** Abre Home, Agenda e Notas por tipo automaticamente ao iniciar o Obsidian. */
+  openViewsOnStartup: boolean;
   morningPrayerNotePath: string;
   googleCalendarWebhookUrl: string;
   googleCalendarApiKey: string;
@@ -26,6 +28,9 @@ export const DEFAULT_SETTINGS: SmartNotesSettings = {
   icsCalendars: DEFAULT_ICS_CALENDARS,
   habitsWindowPreset: "week",
   taskChartPreset: "month",
+  // Desligado por padrão: o Obsidian restaura o layout salvo e o plugin não
+  // deve abrir nem ativar views por conta própria ao iniciar.
+  openViewsOnStartup: false,
   morningPrayerNotePath: "",
   googleCalendarWebhookUrl: DEFAULT_GOOGLE_CALENDAR_WEBHOOK_URL,
   googleCalendarApiKey: "",

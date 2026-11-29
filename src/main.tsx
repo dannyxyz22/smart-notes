@@ -111,8 +111,11 @@ export default class SmartNotesBooksPlugin extends Plugin {
 
     this.addSettingTab(new SmartNotesSettingTab(this.app, this));
 
-    // Aguarda o workspace estar pronto para abrir a Home sem erro de tab group.
+    // O layout do workspace é persistido pelo Obsidian: views que já estavam
+    // abertas voltam sozinhas. Só abrimos por conta própria quando o usuário
+    // pede em Configurações → Smart Notes (desligado por padrão).
     this.app.workspace.onLayoutReady(() => {
+      if (!this.settings.openViewsOnStartup) return;
       void this.initializeViews();
     });
   }
@@ -128,6 +131,7 @@ export default class SmartNotesBooksPlugin extends Plugin {
   private async initializeViews(): Promise<void> {
     // Mantém a Agenda disponível no painel lateral, mas deixa o dashboard
     // como a última view ativada — especialmente importante no Obsidian Mobile.
+    // Chamado apenas quando openViewsOnStartup está ligado.
     await this.activateAgendaView(false);
     await this.activateTypeFoldersView(false);
     await this.activateHomeView();
@@ -199,6 +203,10 @@ export default class SmartNotesBooksPlugin extends Plugin {
     const icsCalendars = this.normalizeCalendars(data?.icsCalendars);
     const habitsWindowPreset = this.normalizeHabitsWindowPreset(data?.habitsWindowPreset);
     const taskChartPreset = this.normalizeTaskChartPreset(data?.taskChartPreset);
+    const openViewsOnStartup =
+      typeof data?.openViewsOnStartup === "boolean"
+        ? data.openViewsOnStartup
+        : DEFAULT_SETTINGS.openViewsOnStartup;
     const morningPrayerNotePath =
       typeof data?.morningPrayerNotePath === "string"
         ? data.morningPrayerNotePath
@@ -221,6 +229,7 @@ export default class SmartNotesBooksPlugin extends Plugin {
       icsCalendars,
       habitsWindowPreset,
       taskChartPreset,
+      openViewsOnStartup,
       morningPrayerNotePath,
       googleCalendarWebhookUrl,
       googleCalendarApiKey,
@@ -344,6 +353,19 @@ class SmartNotesSettingTab extends PluginSettingTab {
     containerEl.createEl("h2", { text: "Smart Notes" });
 
     containerEl.createEl("h3", { text: "Home dashboard" });
+
+    new Setting(containerEl)
+      .setName("Abrir views ao iniciar o Obsidian")
+      .setDesc(
+        "Abre e ativa a Home, a Agenda e o painel Notas por tipo automaticamente na abertura do Obsidian. Desligado, nada é aberto — use o ícone da faixa ou a paleta de comandos."
+      )
+      .addToggle((toggle) => {
+        toggle.setValue(this.plugin.settings.openViewsOnStartup);
+        toggle.onChange(async (value) => {
+          this.plugin.settings.openViewsOnStartup = value;
+          await this.plugin.saveSettings();
+        });
+      });
 
     new Setting(containerEl)
       .setName("Janela do card de hábitos")
@@ -555,6 +577,7 @@ class SmartNotesSettingTab extends PluginSettingTab {
             icsCalendars: DEFAULT_ICS_CALENDARS.map((entry) => ({ ...entry })),
             habitsWindowPreset: DEFAULT_SETTINGS.habitsWindowPreset,
             taskChartPreset: DEFAULT_SETTINGS.taskChartPreset,
+            openViewsOnStartup: DEFAULT_SETTINGS.openViewsOnStartup,
             morningPrayerNotePath: DEFAULT_SETTINGS.morningPrayerNotePath,
             googleCalendarWebhookUrl:
               DEFAULT_SETTINGS.googleCalendarWebhookUrl,
