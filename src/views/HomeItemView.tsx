@@ -3,6 +3,7 @@ import * as React from "react";
 import { Root, createRoot } from "react-dom/client";
 import { HomeView } from "./HomeView";
 import {
+  ChessChartPreset,
   HabitsWindowPreset,
   SmartNotesSettings,
   TaskChartPreset,
@@ -15,12 +16,14 @@ export class HomeItemView extends ItemView {
   private readonly getSettings: () => SmartNotesSettings;
   private readonly onHabitsWindowPresetChange: (preset: HabitsWindowPreset) => Promise<void>;
   private readonly onTaskChartPresetChange: (preset: TaskChartPreset) => Promise<void>;
+  private readonly onChessChartPresetChange: (preset: ChessChartPreset) => Promise<void>;
 
   constructor(
     leaf: WorkspaceLeaf,
     getSettings: () => SmartNotesSettings,
     onHabitsWindowPresetChange: (preset: HabitsWindowPreset) => Promise<void>,
-    onTaskChartPresetChange: (preset: TaskChartPreset) => Promise<void>
+    onTaskChartPresetChange: (preset: TaskChartPreset) => Promise<void>,
+    onChessChartPresetChange: (preset: ChessChartPreset) => Promise<void>
   ) {
     super(leaf);
     // A Home ocupa uma aba do editor e deve poder ser substituida por uma nota.
@@ -30,6 +33,7 @@ export class HomeItemView extends ItemView {
     this.getSettings = getSettings;
     this.onHabitsWindowPresetChange = onHabitsWindowPresetChange;
     this.onTaskChartPresetChange = onTaskChartPresetChange;
+    this.onChessChartPresetChange = onChessChartPresetChange;
   }
 
   getViewType(): string {
@@ -67,6 +71,7 @@ export class HomeItemView extends ItemView {
         leaf={this.leaf}
         onHabitsWindowPresetChange={this.onHabitsWindowPresetChange}
         onTaskChartPresetChange={this.onTaskChartPresetChange}
+        onChessChartPresetChange={this.onChessChartPresetChange}
       />
     );
   }

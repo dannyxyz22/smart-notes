@@ -2,13 +2,16 @@ import * as React from "react";
 import { App, Notice, TFile, WorkspaceLeaf, setIcon } from "obsidian";
 import { DashboardTask, useDashboard } from "../data/useDashboard";
 import { useHabitsTracker } from "../data/useHabitsTracker";
+import { useChessMinutes } from "../data/useChessMinutes";
 import { getSaintOfDay } from "../data/saints";
 import {
+  ChessChartPreset,
   HabitsWindowPreset,
   SmartNotesSettings,
   TaskChartPreset,
 } from "../settings";
 import { TaskCompletionPanel } from "./TaskCompletionPanel";
+import { ChessMinutesPanel } from "./ChessMinutesPanel";
 import { TitleIcon } from "./TitleIcon";
 
 interface HomeViewProps {
@@ -17,6 +20,7 @@ interface HomeViewProps {
   leaf: WorkspaceLeaf;
   onHabitsWindowPresetChange: (preset: HabitsWindowPreset) => Promise<void>;
   onTaskChartPresetChange: (preset: TaskChartPreset) => Promise<void>;
+  onChessChartPresetChange: (preset: ChessChartPreset) => Promise<void>;
 }
 
 interface HabitDayProgress {
@@ -199,6 +203,7 @@ export function HomeView({
   leaf,
   onHabitsWindowPresetChange,
   onTaskChartPresetChange,
+  onChessChartPresetChange,
 }: HomeViewProps) {
   const [creatingTask, setCreatingTask] = React.useState(false);
   const [creatingPerson, setCreatingPerson] = React.useState(false);
@@ -225,6 +230,7 @@ export function HomeView({
 
   const data = useDashboard(app);
   const habits = useHabitsTracker(app, habitsWindowDays);
+  const chessEntries = useChessMinutes(app);
   const currentDate = useCurrentLocalDate();
   const saintOfDay = getSaintOfDay(currentDate);
   const todayKey = todayJournalKey();
@@ -1107,6 +1113,12 @@ export function HomeView({
           </ul>
         </div>
       </div>
+
+      <ChessMinutesPanel
+        entries={chessEntries}
+        preset={_settings.chessChartPreset}
+        onPresetChange={onChessChartPresetChange}
+      />
     </div>
   );
 }

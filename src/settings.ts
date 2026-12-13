@@ -2,12 +2,14 @@ import { IcsCalendarSource } from "./data/useIcsAgenda";
 
 export type HabitsWindowPreset = "today" | "last3" | "week" | "month";
 export type TaskChartPreset = "week" | "month" | "year";
+export type ChessChartPreset = "month" | "3months" | "year" | "5years";
 
 export interface SmartNotesSettings {
   agendaDaysAhead: number;
   icsCalendars: IcsCalendarSource[];
   habitsWindowPreset: HabitsWindowPreset;
   taskChartPreset: TaskChartPreset;
+  chessChartPreset: ChessChartPreset;
   /** Abre Home, Agenda e Notas por tipo automaticamente ao iniciar o Obsidian. */
   openViewsOnStartup: boolean;
   morningPrayerNotePath: string;
@@ -28,6 +30,7 @@ export const DEFAULT_SETTINGS: SmartNotesSettings = {
   icsCalendars: DEFAULT_ICS_CALENDARS,
   habitsWindowPreset: "week",
   taskChartPreset: "month",
+  chessChartPreset: "month",
   // Desligado por padrão: o Obsidian restaura o layout salvo e o plugin não
   // deve abrir nem ativar views por conta própria ao iniciar.
   openViewsOnStartup: false,

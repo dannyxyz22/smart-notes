@@ -19,6 +19,7 @@ import {
   DEFAULT_ICS_CALENDARS,
   DEFAULT_GOOGLE_CALENDAR_WEBHOOK_URL,
   DEFAULT_SETTINGS,
+  ChessChartPreset,
   HabitsWindowPreset,
   SmartNotesSettings,
   TaskChartPreset,
@@ -47,6 +48,10 @@ export default class SmartNotesBooksPlugin extends Plugin {
           },
           async (preset) => {
             this.settings.taskChartPreset = this.normalizeTaskChartPreset(preset);
+            await this.saveSettings();
+          },
+          async (preset) => {
+            this.settings.chessChartPreset = this.normalizeChessChartPreset(preset);
             await this.saveSettings();
           }
         )
@@ -203,6 +208,7 @@ export default class SmartNotesBooksPlugin extends Plugin {
     const icsCalendars = this.normalizeCalendars(data?.icsCalendars);
     const habitsWindowPreset = this.normalizeHabitsWindowPreset(data?.habitsWindowPreset);
     const taskChartPreset = this.normalizeTaskChartPreset(data?.taskChartPreset);
+    const chessChartPreset = this.normalizeChessChartPreset(data?.chessChartPreset);
     const openViewsOnStartup =
       typeof data?.openViewsOnStartup === "boolean"
         ? data.openViewsOnStartup
@@ -229,6 +235,7 @@ export default class SmartNotesBooksPlugin extends Plugin {
       icsCalendars,
       habitsWindowPreset,
       taskChartPreset,
+      chessChartPreset,
       openViewsOnStartup,
       morningPrayerNotePath,
       googleCalendarWebhookUrl,
@@ -254,6 +261,18 @@ export default class SmartNotesBooksPlugin extends Plugin {
       return value;
     }
     return DEFAULT_SETTINGS.taskChartPreset;
+  }
+
+  normalizeChessChartPreset(value: unknown): ChessChartPreset {
+    if (
+      value === "month" ||
+      value === "3months" ||
+      value === "year" ||
+      value === "5years"
+    ) {
+      return value;
+    }
+    return DEFAULT_SETTINGS.chessChartPreset;
   }
 
   private normalizeDays(value: unknown): number {
@@ -400,6 +419,26 @@ class SmartNotesSettingTab extends PluginSettingTab {
         dropdown.onChange(async (value) => {
           this.plugin.settings.taskChartPreset =
             this.plugin.normalizeTaskChartPreset(value);
+          await this.plugin.saveSettings();
+        });
+      });
+
+    new Setting(containerEl)
+      .setName("Janela do gráfico de minutos de xadrez")
+      .setDesc(
+        "Período padrão do gráfico de minutos de xadrez na Home (mês, 3 meses, ano ou 5 anos)."
+      )
+      .addDropdown((dropdown) => {
+        dropdown
+          .addOption("month", "Último mês")
+          .addOption("3months", "Últimos 3 meses")
+          .addOption("year", "Último ano")
+          .addOption("5years", "Últimos 5 anos");
+
+        dropdown.setValue(this.plugin.settings.chessChartPreset);
+        dropdown.onChange(async (value) => {
+          this.plugin.settings.chessChartPreset =
+            this.plugin.normalizeChessChartPreset(value);
           await this.plugin.saveSettings();
         });
       });
@@ -567,7 +606,7 @@ class SmartNotesSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Restaurar padrao")
-      .setDesc("Restaura os calendarios iniciais, 21 dias de janela, o gráfico de tarefas e as configurações do Google Calendar.")
+      .setDesc("Restaura os calendarios iniciais, 21 dias de janela, os gráficos de tarefas e xadrez e as configurações do Google Calendar.")
       .addButton((button) => {
         button.setWarning();
         button.setButtonText("Restaurar");
@@ -577,6 +616,7 @@ class SmartNotesSettingTab extends PluginSettingTab {
             icsCalendars: DEFAULT_ICS_CALENDARS.map((entry) => ({ ...entry })),
             habitsWindowPreset: DEFAULT_SETTINGS.habitsWindowPreset,
             taskChartPreset: DEFAULT_SETTINGS.taskChartPreset,
+            chessChartPreset: DEFAULT_SETTINGS.chessChartPreset,
             openViewsOnStartup: DEFAULT_SETTINGS.openViewsOnStartup,
             morningPrayerNotePath: DEFAULT_SETTINGS.morningPrayerNotePath,
             googleCalendarWebhookUrl:
