@@ -75,7 +75,12 @@ export class ReminderEditorSuggest extends EditorSuggest<ReminderSuggestItem> {
     item: ReminderSuggestItem,
     evt: MouseEvent | KeyboardEvent
   ): void {
-    const { editor, start, end, file } = this.context;
+    // `context` é opcional na API do Obsidian; sem ele não há como substituir
+    // o trecho digitado nem disparar o modal.
+    const context = this.context;
+    if (!context) return;
+
+    const { editor, start, end, file } = context;
     
     // Substitui o trecho `@...` digitado por `@remind `
     editor.replaceRange("@remind ", start, end);

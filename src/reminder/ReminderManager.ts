@@ -401,6 +401,34 @@ export class ReminderManager {
     }
   }
 
+  /**
+   * Abre o modal de lembrete imediatamente, logo após o usuário aceitar a
+   * sugestão `@remind` no editor (chamado por ReminderEditorSuggest).
+   * Aplica as mesmas proteções da detecção automática (frontmatter, registro
+   * existente e linhas dispensadas) para evitar aberturas indevidas.
+   */
+  triggerFromSuggest(file: TFile, editor: Editor, line: number): void {
+    if (this.isModalOpen) return;
+    if (line < 0 || line >= editor.lineCount()) return;
+
+    const lineText = editor.getLine(line);
+    if (!lineText.includes("@remind")) return;
+
+    // Nunca dispara dentro do frontmatter YAML
+    if (this.isLineInFrontmatter(editor, line)) return;
+
+    // Nunca dispara se já houver registro criado abaixo
+    if (this.hasReminderRecordNearby(editor, line)) return;
+
+    // Não reabre se o usuário já dispensou essa linha sem alterá-la
+    const posKey = `${file.path}:${line}`;
+    if (this.dismissedLines.get(posKey) === lineText) return;
+
+    this.closeActiveSuggests();
+    this.isModalOpen = true;
+    this.openModal(file, lineText, editor, line);
+  }
+
   async openManualModal(file: TFile): Promise<void> {
     const activeView = this.app.workspace.getActiveViewOfType(MarkdownView);
     const editor = activeView?.editor;
