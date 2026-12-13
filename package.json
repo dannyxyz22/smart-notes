@@ -8,7 +8,9 @@
     "build": "node esbuild.config.mjs production && node scripts/copy.js",
     "typecheck": "tsc --noEmit",
     "saints:update": "node scripts/update-saints.mjs",
-    "saints:validate": "node scripts/validate-saints.mjs"
+    "saints:validate": "node scripts/validate-saints.mjs",
+    "chess:dry": "node scripts/update-chess-minutes.mjs",
+    "chess:apply": "node scripts/update-chess-minutes.mjs --apply"
   },
   "author": "",
   "license": "MIT",
