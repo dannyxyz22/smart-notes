@@ -81,7 +81,10 @@ function computeTracker(app: App, daysToShow: number): HabitsTrackerSnapshot {
     .filter((file) => isJournalPath(file.path))
     .filter((file) => {
       const key = journalDateKey(file);
-      if (!key) return true;
+      // Apenas notas diárias (YYYY-MM-DD.md) contam como dias. Notas que
+      // dividem a pasta journal/ sem nome de data, como briefings
+      // (YYYY-MM-DD-briefing.md), ficam de fora do rastreador de hábitos.
+      if (!key) return false;
       return key <= maxDate;
     })
     .sort((a, b) => b.basename.localeCompare(a.basename))
